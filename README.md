@@ -125,7 +125,7 @@ This README is a comprehensive guide for "Kubernetes in One Shot." It contains c
 
 1. `kubectl create configmap app-config --from-file=config.properties`  
    Create a ConfigMap from a file.
-2. `kubectl create secret generic db-credentials --from-literal=username=admin --from-literal=password=admin123`  
+2. `kubectl create secret generic db-credentials --from-file=username=/secure/path/db-user --from-file=password=/secure/path/db-password`  
    Create a Secret with database credentials.
 
 ---
@@ -259,3 +259,8 @@ This README is a comprehensive guide for "Kubernetes in One Shot." It contains c
 4. **Monitoring:** [K8s Voting App](https://github.com/LondheShubham153/k8s-kind-voting-app)  
    Implement monitoring with Prometheus and Grafana for a voting app.
 
+
+
+### MySQL Secret setup
+
+Create the `mysql` namespace if it does not already exist. Follow the local-file command in [the MySQL Secret instructions](./mysql/secrets.yml) before applying the workload manifests. Apply the workload files individually and skip `mysql/secrets.yml`, which contains instructions only.
